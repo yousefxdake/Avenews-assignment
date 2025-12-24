@@ -1,0 +1,23 @@
+<div class="field">
+  <label *ngIf="label" [for]="fieldId">
+    {{ label }}
+    <span *ngIf="required" class="required">*</span>
+  </label>
+  <span *ngIf="hint" class="field-hint">{{ hint }}</span>
+  <div class="phone-wrapper" [class.invalid]="invalid">
+    <span class="prefix">+254</span>
+    <input
+      [id]="fieldId"
+      type="tel"
+      class="input"
+      [placeholder]="placeholder"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      (keypress)="numbersOnly($event)"
+      [disabled]="disabled"
+      maxlength="9"
+    />
+  </div>
+  <span *ngIf="invalid && errorMessage" class="error-message">{{ errorMessage }}</span>
+</div>

@@ -1,0 +1,135 @@
+<div class="container">
+  <section>
+    <div class="section-header">
+      <h1>Your contact information</h1>
+      <span class="section-description">
+        First, we need your contact details. Then we'll check if your business meets our financing criteria.
+      </span>
+    </div>
+
+    <form class="form" [formGroup]="infoForm" (ngSubmit)="onSubmit()">
+      <app-general-input
+        label="1. First Name"
+        fieldId="firstName"
+        placeholder="Enter your first name"
+        [required]="true"
+        [invalid]="!!(infoForm.get('firstName')?.invalid && infoForm.get('firstName')?.touched)"
+        errorMessage="Please enter your first name"
+        formControlName="firstName">
+      </app-general-input>
+
+      <app-general-input
+        label="2. Last Name"
+        fieldId="lastName"
+        placeholder="Enter your last name"
+        [required]="true"
+        [invalid]="!!(infoForm.get('lastName')?.invalid && infoForm.get('lastName')?.touched)"
+        errorMessage="Please enter your last name"
+        formControlName="lastName">
+      </app-general-input>
+
+      <app-general-input
+        label="3. Email Address"
+        fieldId="email"
+        type="email"
+        placeholder="Enter your email address"
+        hint="Enter a valid email address (e.g., yourname@example.com)"
+        [required]="true"
+        [invalid]="!!(infoForm.get('email')?.invalid && infoForm.get('email')?.touched)"
+        [errorMessage]="getEmailErrorMessage()"
+        formControlName="email">
+      </app-general-input>
+
+      <app-phone-input
+        label="4. Phone Number"
+        fieldId="phone"
+        hint="This is the number we will use to follow up with you about your application."
+        [required]="true"
+        [invalid]="!!(infoForm.get('phone')?.invalid && infoForm.get('phone')?.touched)"
+        errorMessage="Please enter a valid phone number"
+        formControlName="phone">
+      </app-phone-input>
+
+      <app-phone-input
+        label="5. Verify Phone Number"
+        fieldId="verifyPhone"
+        [required]="true"
+        [invalid]="!!(infoForm.get('verifyPhone')?.invalid && infoForm.get('verifyPhone')?.touched)"
+        errorMessage="Please enter a valid phone number"
+        formControlName="verifyPhone">
+      </app-phone-input>
+
+      <app-phone-input
+        label="6. Do you have a second phone number? (Optional)"
+        fieldId="anotherPhone"
+        [required]="false"
+        [invalid]="!!(infoForm.get('anotherPhone')?.invalid && infoForm.get('anotherPhone')?.touched)"
+        errorMessage="Please enter a valid phone number"
+        formControlName="anotherPhone">
+      </app-phone-input>
+
+      <app-general-input
+        label="7. What's your national identity number?"
+        fieldId="idnumber"
+        type="password"
+        placeholder="Enter your national identity number"
+        hint="Your ID is required to verify your identity in line with CBK regulations. Avenews complies with CBK regulations and is licensed as a data controller by the ODPC. Your information is kept secure and confidential."
+        [required]="true"
+        [showToggle]="true"
+        [numbersOnly]="true"
+        [invalid]="!!(infoForm.get('idnumber')?.invalid && infoForm.get('idnumber')?.touched)"
+        errorMessage="Please enter your national identity number"
+        formControlName="idnumber">
+      </app-general-input>
+
+      <div class="field">
+        <label class="consent-required" for="consent">
+          Required <span class="required">*</span>
+        </label>
+
+        <div class="consent" [class.invalid]="infoForm.get('consent')?.invalid && infoForm.get('consent')?.touched">
+          <label class="custom-checkbox">
+            <input
+              type="checkbox"
+              id="consent"
+              name="consent"
+              formControlName="consent"
+              required
+              [class.invalid]="infoForm.get('consent')?.invalid && infoForm.get('consent')?.touched"
+            />
+            <span class="checkmark"></span>
+            <span class="consent-text">
+              By checking the acceptance box and submitting an application, you confirm that you have read and agree to this
+              <a href="#">Application T&C Bundle</a> and that you are duly authorized to bind the Applicant entity.
+            </span>
+          </label>
+        </div>
+        <span *ngIf="infoForm.get('consent')?.invalid && infoForm.get('consent')?.touched" class="error-message">
+          You must accept the Application T&C Bundle to proceed with your application.
+        </span>
+      </div>
+
+      <div class="field">
+        <label class="consent-required" for="captcha">
+          Required <span class="required">*</span>
+        </label>
+        <div class="captcha-container">
+          <re-captcha
+            siteKey="6Lc62zMsAAAAAJU-svFc1X-KOuSbzwoH0daj-_S7"
+            (resolved)="onCaptchaResolved($event)">
+          </re-captcha>
+        </div>
+        <span *ngIf="infoForm.get('captcha')?.invalid && infoForm.get('captcha')?.touched" class="error-message">
+          Please complete the captcha verification.
+        </span>
+      </div>
+
+      <div class="button-container">
+        <button type="submit" class="button">
+          Save and continue
+          <img src="../../../assets/images/Arrow-right.svg" alt="arrow-right" class="arrow-right">
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

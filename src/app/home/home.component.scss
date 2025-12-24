@@ -1,0 +1,283 @@
+.container {
+  padding: 100px 24px;
+  background-color: #f6f7f9;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+section {
+  gap: 40px;
+  width: 100%;
+  max-width: 980px;
+  padding: 70px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eeeff2;
+  border-radius: 20px;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  line-height: 110%;
+  font-size: 36px;
+  font-weight: 700;
+  color: #0d343f;
+}
+
+.section-description {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #5d6a7b;
+  line-height: 130%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+}
+
+label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #363c44;
+  line-height: 130%;
+}
+
+.required {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #d62c2c;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 130%;
+}
+
+.consent-required {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5d6a7b;
+  line-height: 130%;
+
+  .required {
+    color: #d92d20;
+    font-size: 12px;
+    margin-left: 4px;
+  }
+}
+
+.consent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  background-color: #f6f7f9;
+  padding: 16px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, border 0.2s ease;
+
+  &.invalid {
+    background-color: #d62c2c14;
+    border: 1px solid #f9a8a8;
+  }
+}
+
+input[type="checkbox"] {
+  display: none;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+  .checkmark {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #98a2b3;
+    border-radius: 4px;
+    background-color: #fff;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+  }
+
+  input.invalid + .checkmark {
+    border-color: #f9a8a8;
+  }
+
+  input:checked + .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid #187486;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .consent-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #667085;
+    transition: color 0.2s ease;
+
+    a {
+      color: #1691a4;
+      text-decoration: underline;
+    }
+  }
+
+  input.invalid ~ .consent-text {
+    color: #b42121;
+
+    a {
+      color: #1691a4;
+    }
+  }
+}
+
+.error-message {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d62c2c;
+  line-height: 130%;
+  letter-spacing: 0;
+  margin-top: -4px;
+}
+
+.captcha-container {
+  min-height: 78px;
+  overflow: hidden;
+
+  ::ng-deep {
+    re-captcha > div {
+      transform-origin: left top;
+    }
+  }
+}
+
+.button-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.button {
+  width: 100%;
+  height: 100%;
+  background-color: #187486;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 180%;
+  font-family: "Poppins", sans-serif;
+  padding: 16px;
+}
+
+.arrow-right {
+  width: 21px;
+  height: 15px;
+  top: 3px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  section {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0;
+  }
+
+  section {
+    padding: 24px;
+    gap: 20px;
+    border-radius: 0;
+    border: none;
+  }
+  .section-description {
+    font-size: 14px;
+    line-height: 130%;
+    font-weight: 500;
+  }
+
+  .section-header {
+    gap: 12px;
+  }
+
+  .form {
+    gap: 24px;
+  }
+
+  .field {
+    gap: 8px;
+  }
+
+  label {
+    font-size: 16px;
+    line-height: 120%;
+  }
+
+  .custom-checkbox .consent-text {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 120%;
+    letter-spacing: 0;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 350px) {
+  .captcha-container {
+    ::ng-deep {
+      re-captcha > div {
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  section {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 320px) {
+  .captcha-container {
+    ::ng-deep {
+      re-captcha > div {
+        transform: scale(0.95);
+      }
+    }
+  }
+}

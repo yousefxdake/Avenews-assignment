@@ -1,0 +1,27 @@
+header {
+  background-color: #0d343f;
+  width: 100%;
+  padding: 23.5px;
+  display: flex;
+  justify-content: center;
+}
+.header-content-item {
+  max-width: 980px;
+  width: 100%;
+}
+img {
+  width: 149px;
+  height: 33px;
+}
+@media (max-width: 1024px) {
+  header {
+    padding: 12px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  img {
+    width: 97px;
+    height: 21px;
+  }
+}
